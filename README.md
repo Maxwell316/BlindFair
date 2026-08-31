@@ -121,11 +121,8 @@ Verdict: *"Round NNN verified fair — 0 balances exposed."* Anyone can optional
 
 ```
 BlindFair/
-├── contract.md          # smart-contract specification
-├── frontend.md          # frontend specification
-├── design-skill.md      # design brief the UI was built against
-│
 ├── smartcontract/       # Hardhat 2 + @fhevm/hardhat-plugin
+│   ├── contract.md                       # smart-contract specification
 │   ├── contracts/
 │   │   ├── ConfidentialToken.sol          # ERC-7984-style confidential deposit/prize token
 │   │   ├── BlindFairPool.sol              # the pool + draw + Proof Panel
@@ -137,6 +134,8 @@ BlindFair/
 │   └── deployments/sepolia/               # committed addresses + ABIs
 │
 └── web/                 # Next.js 16 (App Router) + React 19
+    ├── frontend.md                        # frontend specification
+    ├── design-skill.md                    # design brief the UI was built against
     ├── app/                               # /, /pool, /proof, providers, globals.css
     ├── components/                        # design system + pool/proof/landing components
     ├── lib/
@@ -409,6 +408,6 @@ Not built for the deadline, documented as future work:
 ## License
 
 - `smartcontract/` — MIT (per SPDX headers)
-- `design-skill.md` — see its `LICENSE.txt` reference
+- `web/design-skill.md` — see its `LICENSE.txt` reference
 
 Zama Protocol / FHEVM libraries retain their own licenses (`BSD-3-Clause-Clear`).
