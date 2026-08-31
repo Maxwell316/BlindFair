@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  BlindFair — "a notarised confidential instrument"
+ *  Paper white, royal-blue ink. Serif for statements, grotesk for the
+ *  machine, mono for anything the coprocessor touched.
+ * ------------------------------------------------------------------ */
+
+@theme {
+  --color-paper: #fbfbf9;
+  --color-paper-sunk: #f4f5f1;
+  --color-panel: #eef1fd;
+  --color-ink: #0b1020;
+  --color-ink-soft: #4b5474;
+  --color-ink-faint: #8b91a8;
+  --color-royal: #1d3fdd;
+  --color-royal-deep: #0a1c8a;
+  --color-royal-bright: #3358ff;
+  --color-redact: #16237a;
+  --color-verify: #0e7c5a;
+  --color-verify-deep: #0a5a41;
+  --color-alarm: #b23b1e;
+
+  --color-line: rgba(29, 63, 221, 0.16);
+  --color-line-soft: rgba(29, 63, 221, 0.08);
+  --color-grid: rgba(29, 63, 221, 0.045);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+
+  --ease-seal: cubic-bezier(0.7, 0, 0.18, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line-soft);
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv05";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: center top;
+  }
+
+  ::selection {
+    background: var(--color-royal);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* --- eyebrow / structural labels ------------------------------- */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-royal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.4rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .eyebrow--plain::before {
+    display: none;
+  }
+
+  /* --- hairline panels ----------------------------------------------- */
+  .panel {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+  }
+  .panel--sunk {
+    background: var(--color-paper-sunk);
+  }
+  .panel--seal {
+    border-color: var(--color-royal);
+    box-shadow: 0 1px 0 0 var(--color-royal) inset, 0 0 0 4px rgba(29, 63, 221, 0.06);
+  }
+
+  /* --- buttons ------------------------------------------------------- */
+  .btn {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+    --btn-bd: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-bd);
+    border-radius: 2px;
+    cursor: pointer;
+    transition:
+      background 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.18s ease;
+  }
+  .btn:hover:not(:disabled) {
+    --btn-bg: var(--color-royal-deep);
+    --btn-bd: var(--color-royal-deep);
+    --btn-fg: #fff;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn--blue {
+    --btn-bg: var(--color-royal);
+    --btn-bd: var(--color-royal);
+    --btn-fg: #fff;
+  }
+  .btn--ghost {
+    --btn-bg: transparent;
+    --btn-bd: var(--color-line);
+    --btn-fg: var(--color-ink);
+  }
+  .btn--ghost:hover:not(:disabled) {
+    --btn-bg: transparent;
+    --btn-bd: var(--color-royal);
+    --btn-fg: var(--color-royal);
+  }
+  .btn--sm {
+    padding: 0.45rem 0.72rem;
+    font-size: 0.78rem;
+  }
+
+  /* --- fields ------------------------------------------------------- */
+  .field {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    transition: border-color 0.16s ease;
+  }
+  .field::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-royal);
+  }
+
+  /* --- data readout ----------------------------------------------- */
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-figure {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* --- the signature: redaction bar ------------------------------ */
+  .redact {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    isolation: isolate;
+  }
+  .redact__value {
+    transition:
+      filter 0.45s ease,
+      opacity 0.45s ease;
+  }
+  .redact[data-state="hidden"] .redact__value {
+    filter: blur(7px);
+    opacity: 0.5;
+    user-select: none;
+  }
+  .redact[data-state="working"] .redact__value {
+    filter: blur(3px);
+    opacity: 0.7;
+  }
+  .redact__bar {
+    position: absolute;
+    inset: -0.12em -0.45em;
+    z-index: 2;
+    background-color: var(--color-redact);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 5px,
+      rgba(255, 255, 255, 0.09) 5px 6px
+    );
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 0.6s var(--ease-seal),
+      opacity 0.3s ease 0.35s;
+    pointer-events: none;
+  }
+  .redact[data-state="revealed"] .redact__bar {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+  }
+  .redact[data-state="working"] .redact__bar {
+    animation: redact-scan 1.1s ease-in-out infinite;
+  }
+  @keyframes redact-scan {
+    0%,
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+    50% {
+      clip-path: inset(0 22% 0 0);
+    }
+  }
+
+  /* --- verified stamp ------------------------------------------------ */
+  .stamp {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--color-verify);
+    border: 1.5px solid var(--color-verify);
+    border-radius: 2px;
+    padding: 0.28rem 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .stamp--pending {
+    color: var(--color-ink-faint);
+    border-color: var(--color-line);
+  }
+  .stamp--fail {
+    color: var(--color-alarm);
+    border-color: var(--color-alarm);
+  }
+
+  /* --- ledger margin rule ---------------------------------------- */
+  .ledger-tick {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-faint);
+  }
+}
+
+@layer utilities {
+  .grain-in {
+    animation: grain-in 0.6s var(--ease-seal) both;
+  }
+  @keyframes grain-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
