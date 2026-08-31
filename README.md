@@ -6,30 +6,6 @@ BlindFair is a private "PoolTogether" built on the [Zama Protocol](https://docs.
 
 The one feature that makes it more than a novelty: a **Proof Panel** — a public, wallet‑free page where *anyone* can cryptographically verify that a past draw was truly weighted by encrypted deposits and truly random, **without a single balance ever being exposed**.
 
-> **Testnet only.** Deployed to Ethereum Sepolia. `bfUSD` is a faucet token with no value. Contracts are unaudited — see [Security](#security).
-
----
-
-## Table of contents
-
-- [Why this exists](#why-this-exists)
-- [How it works](#how-it-works)
-- [What stays public vs. private](#what-stays-public-vs-private)
-- [The Proof Panel](#the-proof-panel)
-- [Repository layout](#repository-layout)
-- [Live deployment](#live-deployment)
-- [Smart contracts](#smart-contracts)
-- [Frontend](#frontend)
-- [Getting started](#getting-started)
-- [Testing the app: the full user flow](#testing-the-app-the-full-user-flow)
-- [Hardhat CLI tasks](#hardhat-cli-tasks)
-- [Yield source](#yield-source)
-- [Security](#security)
-- [Roadmap / out of scope](#roadmap--out-of-scope)
-- [License](#license)
-
----
-
 ## Why this exists
 
 Confidential DeFi has a trust problem. The moment you hide the numbers, users have to take the protocol's word that a draw, a match, or a payout was fair. That single doubt is the adoption blocker for every confidential gambling or lottery product.
